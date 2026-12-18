@@ -1,13 +1,14 @@
-const backendOrigin = "http://localhost:8081";
-const devServerPorts = ["3000", "5500"];
 
-if (window.location.protocol === "file:") {
-  const page = window.location.pathname.split("/").pop() || "index.html";
-  window.location.replace(
-    `${backendOrigin}/${encodeURIComponent(page)}${window.location.search}${window.location.hash}`
-  );
-}
+(() => {
+    const LOCAL_API =
+        "http://localhost:8081/api";
 
-window.LUXORA_API_BASE_URL = devServerPorts.includes(window.location.port)
-  ? `${backendOrigin}/api`
-  : `${window.location.origin}/api`;
+    const PRODUCTION_API =
+        "https://hotel-booking-6-an3h.onrender.com/api";
+
+    const isLocal =
+        ["localhost", "127.0.0.1"].includes(window.location.hostname);
+
+    window.LUXORA_API_BASE_URL =
+        isLocal ? LOCAL_API : PRODUCTION_API;
+})();

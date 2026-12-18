@@ -10,10 +10,11 @@ public class Luxura123Application {
 
 	public static void main(String[] args) {
 
-		Dotenv dotenv = Dotenv.configure().ignoreIfmissing().load();
+		Dotenv dotenv = Dotenv.configure().ignoreIfMissing().load();
 		dotenv.entries().forEach(e -> System.setProperty(e.getKey(), e.getValue()));
 		
 		SpringApplication.run(Luxura123Application.class, args);
 	}
 
 }
+
